@@ -94,6 +94,13 @@ public:
 	/// time step (or sub-step in continuous collisions).
 	void SetEnabled(bool flag);
 
+	/// Choose which sides respond to this contact in the current step. A side
+	/// that does not respond acts as immovable in this contact only: the
+	/// solver uses zero inverse mass and inertia for it, in both the velocity
+	/// and the position constraints. Call it in the pre-solve listener; the
+	/// setting lasts for the step, and both sides respond by default.
+	void SetResponse(bool respondsA, bool respondsB);
+
 	/// Has this contact been disabled?
 	bool IsEnabled() const;
 
@@ -187,6 +194,9 @@ protected:
 	static bool s_initialized;
 
 	uint32 m_flags;
+
+	bool m_respondsA;
+	bool m_respondsB;
 
 	// World pool and list pointers.
 	b2Contact* m_prev;

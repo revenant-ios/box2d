@@ -118,9 +118,17 @@ void b2Contact::Destroy(b2Contact* contact, b2BlockAllocator* allocator)
 	destroyFcn(contact, allocator);
 }
 
+void b2Contact::SetResponse(bool respondsA, bool respondsB)
+{
+	m_respondsA = respondsA;
+	m_respondsB = respondsB;
+}
+
 b2Contact::b2Contact(b2Fixture* fA, int32 indexA, b2Fixture* fB, int32 indexB)
 {
 	m_flags = e_enabledFlag;
+	m_respondsA = true;
+	m_respondsB = true;
 
 	m_fixtureA = fA;
 	m_fixtureB = fB;
