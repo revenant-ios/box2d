@@ -44,6 +44,7 @@ struct b2TimeStep
 	int32 positionIterations;
 	bool warmStarting;
 	float32 linearSlop;	// the penetration the solver leaves, b2_linearSlop by default
+	float32 velocityThreshold;	// the approach speed below which restitution is not applied, b2_velocityThreshold by default
 };
 
 /// This is an internal structure.

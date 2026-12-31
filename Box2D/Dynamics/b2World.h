@@ -189,6 +189,13 @@ public:
 
 	/// Get the linear slop of the world.
 	float32 GetLinearSlop() const;
+
+	/// Set the approach speed (metres per second) below which the contact
+	/// solver applies no restitution. It is b2_velocityThreshold until set.
+	void SetVelocityThreshold(float32 threshold);
+
+	/// Get the velocity threshold of the world.
+	float32 GetVelocityThreshold() const;
 	
 	/// Get the global gravity vector.
 	b2Vec2 GetGravity() const;
@@ -248,6 +255,7 @@ private:
 
 	b2Vec2 m_gravity;
 	float32 m_linearSlop;
+	float32 m_velocityThreshold;
 	bool m_allowSleep;
 
 	b2DestructionListener* m_destructionListener;
