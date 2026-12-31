@@ -43,6 +43,7 @@ struct b2TimeStep
 	int32 velocityIterations;
 	int32 positionIterations;
 	bool warmStarting;
+	float32 linearSlop;	// the penetration the solver leaves, b2_linearSlop by default
 };
 
 /// This is an internal structure.

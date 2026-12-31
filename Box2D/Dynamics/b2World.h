@@ -181,6 +181,14 @@ public:
 
 	/// Change the global gravity vector.
 	void SetGravity(const b2Vec2& gravity);
+
+	/// Set the linear slop: the penetration the contact and prismatic solvers
+	/// leave. It is b2_linearSlop until set; the value is used by every step
+	/// after the call.
+	void SetLinearSlop(float32 slop);
+
+	/// Get the linear slop of the world.
+	float32 GetLinearSlop() const;
 	
 	/// Get the global gravity vector.
 	b2Vec2 GetGravity() const;
@@ -239,6 +247,7 @@ private:
 	int32 m_jointCount;
 
 	b2Vec2 m_gravity;
+	float32 m_linearSlop;
 	bool m_allowSleep;
 
 	b2DestructionListener* m_destructionListener;

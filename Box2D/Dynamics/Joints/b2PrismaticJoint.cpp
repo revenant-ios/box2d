@@ -97,9 +97,15 @@ void b2PrismaticJointDef::Initialize(b2Body* bA, b2Body* bB, const b2Vec2& ancho
 	referenceAngle = bodyB->GetAngle() - bodyA->GetAngle();
 }
 
+void b2PrismaticJoint::SetLinearSlop(float32 slop)
+{
+	m_linearSlop = slop;
+}
+
 b2PrismaticJoint::b2PrismaticJoint(const b2PrismaticJointDef* def)
 : b2Joint(def)
 {
+	m_linearSlop = b2_linearSlop;
 	m_localAnchorA = def->localAnchorA;
 	m_localAnchorB = def->localAnchorB;
 	m_localXAxisA = def->localAxisA;
@@ -195,7 +201,7 @@ void b2PrismaticJoint::InitVelocityConstraints(const b2SolverData& data)
 	if (m_enableLimit)
 	{
 		float32 jointTranslation = b2Dot(m_axis, d);
-		if (b2Abs(m_upperTranslation - m_lowerTranslation) < 2.0f * b2_linearSlop)
+		if (b2Abs(m_upperTranslation - m_lowerTranslation) < 2.0f * m_linearSlop)
 		{
 			m_limitState = e_equalLimits;
 		}
@@ -406,7 +412,7 @@ bool b2PrismaticJoint::SolvePositionConstraints(const b2SolverData& data)
 	if (m_enableLimit)
 	{
 		float32 translation = b2Dot(axis, d);
-		if (b2Abs(m_upperTranslation - m_lowerTranslation) < 2.0f * b2_linearSlop)
+		if (b2Abs(m_upperTranslation - m_lowerTranslation) < 2.0f * m_linearSlop)
 		{
 			// Prevent large angular corrections
 			C2 = b2Clamp(translation, -b2_maxLinearCorrection, b2_maxLinearCorrection);
@@ -416,14 +422,14 @@ bool b2PrismaticJoint::SolvePositionConstraints(const b2SolverData& data)
 		else if (translation <= m_lowerTranslation)
 		{
 			// Prevent large linear corrections and allow some slop.
-			C2 = b2Clamp(translation - m_lowerTranslation + b2_linearSlop, -b2_maxLinearCorrection, 0.0f);
+			C2 = b2Clamp(translation - m_lowerTranslation + m_linearSlop, -b2_maxLinearCorrection, 0.0f);
 			linearError = b2Max(linearError, m_lowerTranslation - translation);
 			active = true;
 		}
 		else if (translation >= m_upperTranslation)
 		{
 			// Prevent large linear corrections and allow some slop.
-			C2 = b2Clamp(translation - m_upperTranslation - b2_linearSlop, 0.0f, b2_maxLinearCorrection);
+			C2 = b2Clamp(translation - m_upperTranslation - m_linearSlop, 0.0f, b2_maxLinearCorrection);
 			linearError = b2Max(linearError, translation - m_upperTranslation);
 			active = true;
 		}
@@ -489,7 +495,7 @@ bool b2PrismaticJoint::SolvePositionConstraints(const b2SolverData& data)
 	data.positions[m_indexB].c = cB;
 	data.positions[m_indexB].a = aB;
 
-	return linearError <= b2_linearSlop && angularError <= b2_angularSlop;
+	return linearError <= m_linearSlop && angularError <= b2_angularSlop;
 }
 
 b2Vec2 b2PrismaticJoint::GetAnchorA() const

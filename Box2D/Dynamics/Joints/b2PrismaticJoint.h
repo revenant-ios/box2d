@@ -107,6 +107,9 @@ public:
 	/// Get the current joint translation, usually in meters.
 	float32 GetJointTranslation() const;
 
+	/// The penetration the limits leave, b2_linearSlop until set.
+	void SetLinearSlop(float32 slop);
+
 	/// Get the current joint translation speed, usually in meters per second.
 	float32 GetJointSpeed() const;
 
@@ -167,6 +170,7 @@ protected:
 	float32 m_lowerTranslation;
 	float32 m_upperTranslation;
 	float32 m_maxMotorForce;
+	float32 m_linearSlop;
 	float32 m_motorSpeed;
 	bool m_enableLimit;
 	bool m_enableMotor;

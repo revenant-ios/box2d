@@ -34,8 +34,19 @@
 #include <Box2D/Common/b2Timer.h>
 #include <new>
 
+void b2World::SetLinearSlop(float32 slop)
+{
+	m_linearSlop = slop;
+}
+
+float32 b2World::GetLinearSlop() const
+{
+	return m_linearSlop;
+}
+
 b2World::b2World(const b2Vec2& gravity)
 {
+	m_linearSlop = b2_linearSlop;
 	m_destructionListener = NULL;
 	m_debugDraw = NULL;
 
@@ -855,6 +866,7 @@ void b2World::SolveTOI(const b2TimeStep& step)
 
 		b2TimeStep subStep;
 		subStep.dt = (1.0f - minAlpha) * step.dt;
+		subStep.linearSlop = step.linearSlop;
 		subStep.inv_dt = 1.0f / subStep.dt;
 		subStep.dtRatio = 1.0f;
 		subStep.positionIterations = 20;
@@ -909,6 +921,7 @@ void b2World::Step(float32 dt, int32 velocityIterations, int32 positionIteration
 
 	b2TimeStep step;
 	step.dt = dt;
+	step.linearSlop = m_linearSlop;
 	step.velocityIterations	= velocityIterations;
 	step.positionIterations = positionIterations;
 	if (dt > 0.0f)

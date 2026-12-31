@@ -709,7 +709,7 @@ bool b2ContactSolver::SolvePositionConstraints()
 			minSeparation = b2Min(minSeparation, separation);
 
 			// Prevent large corrections and allow slop.
-			float32 C = b2Clamp(b2_baumgarte * (separation + b2_linearSlop), -b2_maxLinearCorrection, 0.0f);
+			float32 C = b2Clamp(b2_baumgarte * (separation + m_step.linearSlop), -b2_maxLinearCorrection, 0.0f);
 
 			// Compute the effective mass.
 			float32 rnA = b2Cross(rA, normal);
@@ -737,7 +737,7 @@ bool b2ContactSolver::SolvePositionConstraints()
 
 	// We can't expect minSpeparation >= -b2_linearSlop because we don't
 	// push the separation above -b2_linearSlop.
-	return minSeparation >= -3.0f * b2_linearSlop;
+	return minSeparation >= -3.0f * m_step.linearSlop;
 }
 
 // Sequential position solver for position constraints.
@@ -800,7 +800,7 @@ bool b2ContactSolver::SolveTOIPositionConstraints(int32 toiIndexA, int32 toiInde
 			minSeparation = b2Min(minSeparation, separation);
 
 			// Prevent large corrections and allow slop.
-			float32 C = b2Clamp(b2_toiBaugarte * (separation + b2_linearSlop), -b2_maxLinearCorrection, 0.0f);
+			float32 C = b2Clamp(b2_toiBaugarte * (separation + m_step.linearSlop), -b2_maxLinearCorrection, 0.0f);
 
 			// Compute the effective mass.
 			float32 rnA = b2Cross(rA, normal);
@@ -828,5 +828,5 @@ bool b2ContactSolver::SolveTOIPositionConstraints(int32 toiIndexA, int32 toiInde
 
 	// We can't expect minSpeparation >= -b2_linearSlop because we don't
 	// push the separation above -b2_linearSlop.
-	return minSeparation >= -1.5f * b2_linearSlop;
+	return minSeparation >= -1.5f * m_step.linearSlop;
 }
